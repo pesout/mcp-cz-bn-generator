@@ -21,9 +21,7 @@ npm i
 ### Claude Code (CLI)
 
 ```bash
-claude mcp add --transport stdio cz-bn -- \
-  "/your/node/installation/path" \
-  "/absolute/path/to/mcp-cz-bn-generator/server.mjs"
+claude mcp add --transport stdio mcp-cz-bn-generator -- node "/absolute/path/to/mcp-cz-bn-generator/server.mjs"
 
 claude mcp list
 ```
