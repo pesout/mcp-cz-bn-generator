@@ -23,10 +23,10 @@ const z2 = (n) => String(n).padStart(2, "0");
 const z3 = (n) => String(n).padStart(3, "0");
 const z4 = (n) => String(n).padStart(4, "0");
 
-// Náhodné číslo včetně hran
+// Náhodné číslo
 const randInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
-// Náhodné datum (pro demo)
+// Náhodné datum
 function randomDate() {
   const year = randInt(1955, 2005);
   const month = randInt(1, 12);
@@ -111,7 +111,7 @@ function generateBN({ year, month, day }, sex) {
   };
 }
 
-// Validátor BN (rychlá kontrola pravidel)
+// Validátor rodného čísla
 function validateBN(bn) {
   const m = /^(\d{2})(\d{2})(\d{2})\/(\d{3,4})$/.exec(bn);
   if (!m) return { ok: false, reason: "Invalid format" };
@@ -170,13 +170,13 @@ server.registerTool(
       ymd = randomDate();
     }
 
-    // Generace BN
+    // Generování BN
     const { bn, format, meta } = generateBN(ymd, sex);
 
     // Validace
     const check = validateBN(bn);
 
-    // Anglický payload
+    // Payload, který je vrácen ze serveru
     const payload = [
       `birth_number: ${bn}`,
       `format: ${format}`,
